@@ -2,6 +2,13 @@
 
 A lightweight PowerShell script that monitors your VirtualBox VM status and displays it in the Windows system tray.
 
+## Files Included
+
+- `VBoxTrayMonitor.ps1` - Main PowerShell script
+- `VBoxTrayMonitor.vbs` - VBScript launcher (runs without console window)
+- `archlinux_icon.ico` - Arch Linux icon for the system tray
+- `README.md` - This file
+
 ## Features
 
 - **Custom icon support** - Use your own .ico file (like an Arch Linux logo) or default colored dots
@@ -17,25 +24,7 @@ A lightweight PowerShell script that monitors your VirtualBox VM status and disp
 
 ## Setup Instructions
 
-### 1. Get an Arch Linux Icon
-
-The script automatically looks for `archlinux_icon.ico` in the same folder as the script.
-
-1. **Download an Arch Linux .ico file:**
-   - Search for "arch linux icon ico" or "arch linux logo ico"
-   - Popular sources: [IconArchive](https://iconarchive.com), [Icons8](https://icons8.com), or GitHub repositories
-   - Make sure it's a `.ico` file format
-
-2. **Or convert a PNG to ICO:**
-   - Find an Arch Linux logo PNG
-   - Use an online converter like [ConvertICO](https://convertico.com) or [ICO Convert](https://icoconvert.com)
-   - Recommended size: 16x16 or 32x32 pixels
-
-3. **Save the icon as `archlinux_icon.ico`** in the same folder as `VBoxTrayMonitor.ps1`
-
-**Note:** If the icon file is not found, the script will automatically fall back to simple colored dots.
-
-### 2. Verify Your VM Name
+### 1. Verify Your VM Name
 
 The script is configured to monitor a VM named **"ARCH"**. Make sure your VirtualBox VM has exactly this name, or edit the script:
 
@@ -45,14 +34,23 @@ param(
 )
 ```
 
-### 3. Run the Script
+### 2. Run the Script
 
 **Option A: Run directly (one-time)**
 ```powershell
 powershell.exe -ExecutionPolicy Bypass -File "C:\path\to\VBoxTrayMonitor.ps1"
 ```
 
-**Option B: Create a shortcut for easy access**
+**Option B: Auto-start with Windows (Recommended)**
+
+For a completely hidden startup without any console window:
+
+1. Use the included `VBoxTrayMonitor.vbs` file
+2. Press `Win + R`, type `shell:startup`, press Enter
+3. Create a shortcut to `VBoxTrayMonitor.vbs` in the startup folder
+4. The monitor will start automatically on login with no visible windows
+
+**Option C: Create a manual shortcut**
 1. Right-click on desktop → New → Shortcut
 2. Enter as location:
    ```
@@ -60,11 +58,6 @@ powershell.exe -ExecutionPolicy Bypass -File "C:\path\to\VBoxTrayMonitor.ps1"
    ```
 3. Name it "VBox Monitor"
 4. (Optional) Change icon: Right-click shortcut → Properties → Change Icon
-
-**Option C: Auto-start with Windows**
-1. Press `Win + R`, type `shell:startup`, press Enter
-2. Copy the shortcut from Option B into this folder
-3. The monitor will start automatically on login
 
 ### 3. Using the Monitor
 
@@ -95,22 +88,16 @@ Right-click the icon to:
 
 ## Customization
 
-### Using Custom Icons
+### Using a Different Icon
 
-The script supports using custom .ico files. When you specify an icon path:
-- The custom icon will be displayed in the tray
-- A small colored dot overlay will appear in the bottom-right corner showing status
+The script automatically looks for `archlinux_icon.ico` in its folder. To use a different icon:
+
+1. Replace `archlinux_icon.ico` with your own .ico file (keep the same filename)
+2. Or edit the script to use a different filename
+3. Recommended icon size: 16x16 or 32x32 pixels
+
+The colored status dot will appear in the bottom-right corner:
 - Green dot = running, red dot = stopped, gray dot = other states
-
-**Where to find Arch Linux icons:**
-- Official Arch Linux logo: Search "arch linux logo" and convert PNG to ICO
-- Icon repositories: IconArchive, Icons8, DeviantArt
-- Community icon packs on GitHub
-
-**Creating your own icon:**
-1. Find an Arch Linux logo (SVG or high-res PNG)
-2. Resize to 16x16 or 32x32 pixels for best tray icon quality
-3. Convert to .ico format using online tools or GIMP
 
 ### Other Customizations
 
